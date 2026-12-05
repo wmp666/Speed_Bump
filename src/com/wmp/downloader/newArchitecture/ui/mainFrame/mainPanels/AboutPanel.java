@@ -34,6 +34,7 @@ public class AboutPanel {
     private JCheckBox IconPackCheckBox;
     private JCheckBox alibabaFastjsonCheckBox;
     private JCheckBox log4jLog4jCheckBox;
+    private JButton sponsorButton;
 
     private final Downloader downloader;
 
@@ -84,6 +85,14 @@ public class AboutPanel {
         issueButton.addActionListener(_ -> {
             try {
                 Desktop.getDesktop().browse(URI.create("https://github.com/wmp666/Speed_Bump/issues"));
+            } catch (Exception ex) {
+                ToastMessage.show(StringFormat.translate("open_link.error"), ToastMessage.ERROR);
+                logger.error("网站打开失败", ex);
+            }
+        });
+        sponsorButton.addActionListener(_ -> {
+            try {
+                ToastMessage.show("作者正在准备相关链接...");
             } catch (Exception ex) {
                 ToastMessage.show(StringFormat.translate("open_link.error"), ToastMessage.ERROR);
                 logger.error("网站打开失败", ex);

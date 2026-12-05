@@ -1,7 +1,6 @@
 package com.wmp.speed_bump.platform.ui.swing.window;
 
 import com.wmp.downloader.tools.file.DataControl;
-import com.wmp.speed_bump.platform.ui.swing.tools.DialogBackdrop;
 import com.wmp.speed_bump.common.background.tools.DynamicConverterTask;
 import com.wmp.speed_bump.common.background.tools.resource.control.IconControl;
 import com.wmp.speed_bump.platform.ui.swing.tools.ThemeChanger;
@@ -171,16 +170,6 @@ public class WelcomePage extends JDialog
                 close(false);
             }
         });
-
-        // ===== [BACKDROP-START] 背景材质（Mica / 模糊）测试项 =====
-        // 整块删除即可彻底移除该功能，本页恢复原来的不透明外观。
-        // 开关：在「测试功能」里启用 mainId 1004 后重启应用。
-        // 必须先于 pack()：窗口一旦 displayable 就无法再设为透明。
-        DialogBackdrop.applyTestFunctionSwitch();
-        DialogBackdrop.install(this, getTitle(), null);
-        //材质要透出来，根面板就不能是不透明底色；测试项关闭时本行是空操作
-        DialogBackdrop.makeTranslucent(DialogBackdrop.CONTENT_ALPHA, rootPanel);
-        // ===== [BACKDROP-END] =====
 
         //设置页在这里才接上外壳：此时外壳已构造完毕，页面回调它是安全的
         appearancePage.bind(this);

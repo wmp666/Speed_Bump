@@ -15,6 +15,7 @@
       <excludeFolder url="file://$MODULE_DIR$/build-icons-jar.ps1" />
       <excludeFolder url="file://$MODULE_DIR$/run-ui-selftest.ps1" />
       <excludeFolder url="file://$MODULE_DIR$/减速带.iss" />
+      <excludeFolder url="file://$MODULE_DIR$/.openidea" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

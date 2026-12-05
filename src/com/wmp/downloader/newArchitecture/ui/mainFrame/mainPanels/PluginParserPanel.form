@@ -21,7 +21,7 @@
           <grid id="75eb2" binding="installedPluginsPanel" layout-manager="GridLayoutManager" row-count="1" column-count="1" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="-1">
             <margin top="0" left="0" bottom="0" right="0"/>
             <constraints>
-              <tabbedpane title-resource-bundle="com/wmp/speed_bump/common/background/resource/laug/laug" title-key="plugins.install"/>
+              <tabbedpane title-resource-bundle="com/wmp/speed_bump/common/background/resource/laug/laug" title-key="plugins.local"/>
             </constraints>
             <properties>
               <opaque value="false"/>
@@ -175,26 +175,61 @@
                       </grid>
                     </children>
                   </scrollpane>
-                  <scrollpane id="ee1b8" binding="PluginParserScrollPane">
+                  <grid id="3f7c8" layout-manager="BorderLayout" hgap="0" vgap="0">
                     <constraints>
                       <splitpane position="left"/>
                     </constraints>
-                    <properties/>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
                     <border type="none"/>
                     <children>
-                      <component id="c6add" class="javax.swing.JList" binding="PluginParserList">
-                        <constraints/>
+                      <scrollpane id="ee1b8" binding="PluginParserScrollPane">
+                        <constraints border-constraint="Center"/>
+                        <properties/>
+                        <border type="none"/>
+                        <children>
+                          <component id="c6add" class="javax.swing.JList" binding="PluginParserList">
+                            <constraints/>
+                            <properties>
+                              <layoutOrientation value="0"/>
+                              <name value=""/>
+                              <opaque value="false"/>
+                              <selectedIndex value="-1"/>
+                              <selectionMode value="0"/>
+                              <visible value="true"/>
+                            </properties>
+                          </component>
+                        </children>
+                      </scrollpane>
+                      <grid id="3d11" layout-manager="GridLayoutManager" row-count="1" column-count="2" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="-1">
+                        <margin top="0" left="0" bottom="0" right="0"/>
+                        <constraints border-constraint="South"/>
                         <properties>
-                          <layoutOrientation value="0"/>
-                          <name value=""/>
                           <opaque value="false"/>
-                          <selectedIndex value="-1"/>
-                          <selectionMode value="0"/>
-                          <visible value="true"/>
                         </properties>
-                      </component>
+                        <border type="none"/>
+                        <children>
+                          <component id="4baeb" class="javax.swing.JButton" binding="importLocalButton">
+                            <constraints>
+                              <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+                            </constraints>
+                            <properties>
+                              <text resource-bundle="com/wmp/speed_bump/common/background/resource/laug/laug" key="plugins.control_tool_bar.import_local"/>
+                            </properties>
+                          </component>
+                          <component id="2b4e5" class="javax.swing.JButton" binding="installedListRefreshButton">
+                            <constraints>
+                              <grid row="0" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+                            </constraints>
+                            <properties>
+                              <text resource-bundle="com/wmp/speed_bump/common/background/resource/laug/laug" key="plugins.install.list_resfresh"/>
+                            </properties>
+                          </component>
+                        </children>
+                      </grid>
                     </children>
-                  </scrollpane>
+                  </grid>
                 </children>
               </splitpane>
             </children>
@@ -394,14 +429,6 @@
           </grid>
         </children>
       </tabbedpane>
-      <toolbar id="cc02d" binding="PluginControlToolBar">
-        <constraints border-constraint="North"/>
-        <properties>
-          <opaque value="false"/>
-        </properties>
-        <border type="none"/>
-        <children/>
-      </toolbar>
     </children>
   </grid>
 </form>

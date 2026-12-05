@@ -44,14 +44,16 @@ public class UIStart implements com.wmp.speed_bump.common.UIStart {
         applySystemLookAndFeel();
         StartupTrace.step("切换到系统外观");
 
-        //Fluent 界面增强（悬浮滚动条 / 进度条扫动动画 / 开关外观 / 揭示高亮）。
-        //必须赶在任何界面组件创建之前装好：这样新组件的 updateUI 会直接拿到
-        //ScrollBarUI / ProgressBarUI / CheckBoxUI；晚一步就会出现「新窗口是旧样式」的割裂。
-        FluentUi.install();
-        //加载窗里的 JXBusyLabel：把 SwingX 默认的旋转圆点换成滚动横杠加载图标。
-        //同样必须早于加载窗的构造——Swing 组件的 UI 在构造时就取定了。
-        LoadingBusyLabelUI.install();
-        StartupTrace.step("安装 Fluent 界面增强");
+        if (DataControl.get("is_use_swing_ui_pro", true)) {
+            //Fluent 界面增强（悬浮滚动条 / 进度条扫动动画 / 开关外观 / 揭示高亮）。
+            //必须赶在任何界面组件创建之前装好：这样新组件的 updateUI 会直接拿到
+            //ScrollBarUI / ProgressBarUI / CheckBoxUI；晚一步就会出现「新窗口是旧样式」的割裂。
+            FluentUi.install();
+            //加载窗里的 JXBusyLabel：把 SwingX 默认的旋转圆点换成滚动横杠加载图标。
+            //同样必须早于加载窗的构造——Swing 组件的 UI 在构造时就取定了。
+            LoadingBusyLabelUI.install();
+            StartupTrace.step("安装 Fluent 界面增强");
+        }
     }
 
     @Override

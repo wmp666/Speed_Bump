@@ -3,7 +3,6 @@ package com.wmp.downloader.ui;
 import com.wmp.downloader.newArchitecture.abstractTask.AbstractTask;
 import com.wmp.speed_bump.common.background.tools.StringFormat;
 import com.wmp.speed_bump.common.background.tools.TestFunctionControl;
-import com.wmp.speed_bump.platform.ui.swing.tools.DialogBackdrop;
 import com.wmp.speed_bump.common.background.tools.DynamicConverterTask;
 import com.wmp.speed_bump.platform.ui.swing.tools.FlyoutMenu;
 import com.wmp.speed_bump.common.background.tools.resource.control.IconControl;
@@ -21,14 +20,10 @@ import java.util.List;
  * {@link JPopupMenu}。原因是这里有两点 JPopupMenu 做不到：</p>
  * <ul>
  *   <li>菜单项要有<b>划入/划出动画</b>（高亮色渐变过渡）；</li>
- *   <li>菜单窗口要能承载<b>原生背景材质</b>（Mica，Win10 上回退为模糊）。
+ *   <li>菜单窗口要能承载<b>原生背景材质</b>
  *       JPopupMenu 的弹窗由 Swing 的 {@code PopupFactory} 托管且被缓存复用，
  *       拿不到稳定可控的窗口来做 per-pixel 透明。</li>
  * </ul>
- *
- * <p>材质的开关沿用项目已有的测试项
- * （{@code TestFunctionControl} mainId {@link DialogBackdrop#TEST_FUNCTION_MAIN_ID}）：
- * 未启用时菜单就是一个普通的圆角不透明菜单，行为与改造前一致。</p>
  *
  * <p>托盘的 {@code TrayIcon#setPopupMenu} 只接受 AWT 原生菜单，因此
  * {@link Downloader} 改为监听托盘鼠标事件并调用 {@link #showFor(MouseEvent)}。</p>
@@ -60,8 +55,6 @@ public class TrayMenu {
     public TrayMenu(Downloader frame) {
         this.frame = frame;
 
-        // 先读取测试项开关，再创建窗口——材质必须在窗口变为 displayable 之前接入
-        DialogBackdrop.applyTestFunctionSwitch();
 
         menu.setHeaderTitle(StringFormat.translate("app_name"));
         menu.setHeaderIconKey("icon");

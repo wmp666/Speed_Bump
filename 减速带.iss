@@ -3,7 +3,7 @@
 ; Non-commercial use only
 
 #define MyAppName "SpeedBump"
-#define MyAppVersion "0.5.6"
+#define MyAppVersion "0.5.7"
 #define MyAppPublisher "wmp"
 #define MyAppURL "https://github.com/wmp666/Speed_Bump"
 #define MyAppExeName "SpeedBump.exe"

@@ -19,15 +19,8 @@ import java.util.function.Consumer;
  * <ul>
  *   <li><b>菜单项的划入/划出动画</b>：鼠标进入、离开时高亮色按帧过渡
  *       （{@link Item} 内部的 {@code hover} 值从 0 过渡到 1），而不是瞬间跳变；</li>
- *   <li><b>窗口背景材质</b>：窗口是 per-pixel 透明的 {@link JWindow}，可以交给
- *       {@link DialogBackdrop} / {@link WindowBackdrop} 应用 Mica（Win10 上自动回退为模糊）。</li>
- * </ul>
  *
- * <p><b>关于材质：</b>相关调用被包裹在
- * {@code [BACKDROP-START] ... [BACKDROP-END]} 标记块中，整块删除即可让菜单回到
- * 普通的不透明外观；材质由 {@code TestFunctionControl} 的测试项 1004 控制，
- * 未启用时 {@link DialogBackdrop#isEnabled()} 为 {@code false}，这些调用会直接返回，
- * 菜单表现为一个普通的圆角不透明菜单。</p>
+ * </ul>
  *
  * <p>窗口不抢占焦点（{@link #setFocusableWindowState} 为 {@code false}），
  * 关闭依靠全局鼠标监听：点击菜单以外的任意位置即收起。</p>
@@ -68,15 +61,7 @@ public class FlyoutMenu extends JWindow {
     /** 窗口是否已被改造成透明窗口（材质可用的前提） */
     private boolean backdropReady = false;
 
-    /**
-     * 材质是否确实应用成功。
-     *
-     * <p>失败的场景是真实存在的：窗口刚显示时 HWND 可能还没被 {@code EnumWindows} 枚举到。
-     * 这时窗口虽然是透明的，背后却没有模糊，半透明的菜单底板会让文字直接压在桌面内容上、
-     * 难以阅读。所以底板的不透明度按<b>实际结果</b>决定：应用成功才半透明，
-     * 否则退回不透明（下一次弹出时 HWND 已被缓存，通常就能成功）。</p>
-     */
-    private boolean backdropApplied = false;
+
 
     /** 点击菜单之外时收起菜单 */
     private final AWTEventListener outsideClickListener = event -> {
@@ -96,12 +81,6 @@ public class FlyoutMenu extends JWindow {
         setAlwaysOnTop(true);
         // 不抢焦点：避免主窗口失活闪动，关闭改由全局鼠标监听负责
         setFocusableWindowState(false);
-
-        // ===== [BACKDROP-START] =====
-        // 让窗口成为 per-pixel 透明窗口——这是看到原生材质的必要条件。
-        // 测试项未启用时 prepareBackdropWindow 直接返回 false，窗口保持不透明。
-        backdropReady = DialogBackdrop.prepareBackdropWindow(this);
-        // ===== [BACKDROP-END] =====
 
         surface.setLayout(new BoxLayout(surface, BoxLayout.Y_AXIS));
         surface.add(header);
@@ -214,29 +193,11 @@ public class FlyoutMenu extends JWindow {
         }
         if (visible) {
             Toolkit.getDefaultToolkit().addAWTEventListener(outsideClickListener, AWTEvent.MOUSE_EVENT_MASK);
-            // ===== [BACKDROP-START] =====
-            // 窗口显示后才有 HWND，此时应用材质；返回的是首次尝试的结果，
-            // 失败会自动重试（重试成功的情况由下一次弹出时命中的 HWND 缓存兜住）
-            setBackdropApplied(DialogBackdrop.activate(this));
-            // ===== [BACKDROP-END] =====
+
         } else {
             Toolkit.getDefaultToolkit().removeAWTEventListener(outsideClickListener);
             resetItems();
         }
-    }
-
-    /** 材质结果变化时切换底板的不透明度并重绘 */
-    private void setBackdropApplied(boolean applied) {
-        if (backdropApplied == applied) {
-            return;
-        }
-        backdropApplied = applied;
-        surface.repaint();
-    }
-
-    /** 供调试/验证：材质当前是否已应用 */
-    public boolean isBackdropApplied() {
-        return backdropApplied;
     }
 
     @Override
@@ -338,21 +299,15 @@ public class FlyoutMenu extends JWindow {
         @Override
         protected void paintComponent(Graphics g) {
             Color base = themeColor("Panel.background", new Color(43, 43, 43));
-            // 只有「窗口已透明」且「材质确实应用成功」时才半透明，
-            // 否则退回不透明底板，避免文字压在桌面内容上
-            boolean translucent = backdropReady && backdropApplied;
-            int alpha = translucent ? DialogBackdrop.CONTENT_ALPHA : 255;
 
             Graphics2D g2 = (Graphics2D) g.create();
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            g2.setColor(new Color(base.getRed(), base.getGreen(), base.getBlue(), alpha));
+            g2.setColor(new Color(base.getRed(), base.getGreen(), base.getBlue()));
             g2.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 1, MENU_ARC, MENU_ARC);
 
-            if (!translucent) {
                 // 没有材质时需要一圈描边，否则圆角边界与桌面混在一起
                 g2.setColor(themeColor("Component.borderColor", new Color(90, 90, 90)));
                 g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, MENU_ARC, MENU_ARC);
-            }
             g2.dispose();
         }
     }
@@ -720,11 +675,4 @@ public class FlyoutMenu extends JWindow {
         return new Color(r, g, b);
     }
 
-    /** 供调试：打印材质可用性 */
-    public void printBackdropInfo() {
-        logger.info("FlyoutMenu backdropReady=" + backdropReady
-                + ", enabled=" + DialogBackdrop.isEnabled()
-                + ", native=" + WindowBackdrop.isSupported()
-                + ", build=" + WindowBackdrop.windowsBuild());
-    }
 }

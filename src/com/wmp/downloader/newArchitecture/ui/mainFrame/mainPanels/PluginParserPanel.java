@@ -67,8 +67,10 @@ public class PluginParserPanel {
     private JButton installPluginParserListRefreshButton;
     private JScrollPane installPluginParserListScrollPane;
     private JList<InstallPluginParserInfo> installPluginParserList;
-    private JToolBar PluginControlToolBar;
+    //private JToolBar PluginControlToolBar;
     private JPanel installPluginListPanel;
+    private JButton importLocalButton;
+    private JButton installedListRefreshButton;
     //private JProgressBar installPluginParserListProgressBar;
 
     /**
@@ -108,8 +110,6 @@ public class PluginParserPanel {
         UITools.setScrollPaneUnOpaque(installPluginParserListScrollPane);
         UITools.setScrollPaneUnOpaque(PluginParserScrollPane);
 
-        initToolBar();
-
         //重组面板结构，使其支持拖入拓展并显示遮罩（需在工具栏初始化之后）
         initDragAndDropComponents();
 
@@ -135,7 +135,6 @@ public class PluginParserPanel {
         //页面内容：工具栏在上，标签页填满剩余区域
         JPanel contentPanel = new JPanel(new BorderLayout());
         contentPanel.setOpaque(false);
-        contentPanel.add(PluginControlToolBar, BorderLayout.NORTH);
         contentPanel.add(tabbedPane1, BorderLayout.CENTER);
 
         //所有子组件都铺满整个容器，从而形成叠层效果
@@ -502,14 +501,11 @@ public class PluginParserPanel {
         return info.getTask(jsonInfo);
     }
 
-    private void initToolBar() {
-
-        PluginControlToolBar.setLayout(new FlowLayout(FlowLayout.RIGHT));
-
-        JButton importLocalButton = new JButton();
-        importLocalButton.setToolTipText(
-                StringFormat.translate("plugins.control_tool_bar.import_local")
+    private void initInstalledPluginParserComponents() {
+        IconControl.addInDynamicConverter(
+                () -> installPluginParserListRefreshButton.setIcon(IconControl.getIcon("refresh", installPluginParserListRefreshButton.getFont().getSize()))
         );
+
         IconControl.addInDynamicConverter(() ->
                 importLocalButton.setIcon(IconControl.getIcon("import",
                         importLocalButton.getFont().getSize())));
@@ -527,26 +523,16 @@ public class PluginParserPanel {
             }
 
         });
-        PluginControlToolBar.add(importLocalButton);
 
-        JButton refreshButton = new JButton();
-        refreshButton.setToolTipText(StringFormat.translate("refresh"));
         IconControl.addInDynamicConverter(() ->
-                refreshButton.setIcon(IconControl.getIcon("refresh",
-                        refreshButton.getFont().getSize())));
-        refreshButton.addActionListener(e -> {
+                installedListRefreshButton.setIcon(IconControl.getIcon("refresh",
+                        installedListRefreshButton.getFont().getSize())));
+        installedListRefreshButton.addActionListener(e -> {
             ParserTaskInfo.loadParsers();
             updateInstalledPluginParserList();
             updateInstallPluginParserList();
 
         });
-        PluginControlToolBar.add(refreshButton);
-    }
-
-    private void initInstalledPluginParserComponents() {
-        IconControl.addInDynamicConverter(
-                () -> installPluginParserListRefreshButton.setIcon(IconControl.getIcon("refresh", installPluginParserListRefreshButton.getFont().getSize()))
-        );
 
         PluginInfoPanel.setVisible(false);
 

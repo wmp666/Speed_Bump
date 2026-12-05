@@ -13,6 +13,7 @@ import com.wmp.downloader.ui.Downloader;
 import com.wmp.speed_bump.platform.ui.swing.components.FileAssociationPanel;
 import com.wmp.speed_bump.platform.ui.swing.components.PathSelectionPanel;
 import com.wmp.speed_bump.common.background.tools.SBLogger;
+import com.wmp.speed_bump.platform.ui.swing.tools.fluent.FluentUi;
 import org.jdesktop.swingx.color.EyeDropperColorChooserPanel;
 
 import javax.swing.*;
@@ -70,6 +71,8 @@ public class SettingsPanel {
     private JCheckBox isUseSystemMsgCheckBox;
     private JButton deleteLogButton;
     private JSlider componentArcSlider;
+    private JCheckBox ignorePluginVAPCheckBox;
+    private JCheckBox isUseSwingUIProCheckBox;
 
     private final Downloader downloader;
 
@@ -111,6 +114,8 @@ public class SettingsPanel {
         portTextField.setText(String.valueOf(DataControl.get("port", 5465)));
         isAutoStartCheckBox.setSelected(AutoStart.isAutoStart());
         isUseSystemMsgCheckBox.setSelected(DataControl.get("is_use_system_msg", false));
+        ignorePluginVAPCheckBox.setSelected(DataControl.get("ignore_plugin_VAP", false));
+        isUseSwingUIProCheckBox.setSelected(DataControl.get("is_use_swing_ui_pro", true));
 
         BackgroundModeComboBox.addItem("None");
         BackgroundModeComboBox.addItem("Image");
@@ -279,6 +284,11 @@ public class SettingsPanel {
             DataControl.putAndSave("is_use_system_msg", selected);
             ToastMessage.Utils.createSaveAndApplyMsg();
         });
+        ignorePluginVAPCheckBox.addActionListener(e -> {
+            DataControl.putAndSave("ignore_plugin_VAP", ignorePluginVAPCheckBox.isSelected());
+            ToastMessage.Utils.createSaveAndApplyMsg();
+        });
+
 
         //下次生效
         PortDefaultButton.addActionListener(_ -> {
@@ -310,6 +320,10 @@ public class SettingsPanel {
                 ToastMessage.Utils.createSaveAndApplyNextMsg();
             }
         });
+        isUseSwingUIProCheckBox.addActionListener(e -> {
+            DataControl.putAndSave("is_use_swing_ui_pro", isUseSwingUIProCheckBox.isSelected());
+            ToastMessage.Utils.createSaveAndApplyNextMsg();
+        });
 
         //强制刷新与保存
         refreshButton.addActionListener(e -> {
@@ -322,6 +336,7 @@ public class SettingsPanel {
             componentArcSlider.setValue(DataControl.get("component_arc", 10));
             //IsUseSquareComponentCheckBox.setSelected(DataControl.get("is_use_square_component", true));
             isUseSystemMsgCheckBox.setSelected(DataControl.get("is_use_system_msg", false));
+            ignorePluginVAPCheckBox.setSelected(DataControl.get("ignore_plugin_VAP", false));
 
             ThreadNumSlider.setValue(DataControl.get("ThreadNum", 64));
             ThreadNumLabel.setText(String.valueOf(ThreadNumSlider.getValue()));
@@ -333,6 +348,7 @@ public class SettingsPanel {
 
             accentColorTextField.setText(DataControl.get("accent_color", "05E666"));
 
+            isUseSwingUIProCheckBox.setSelected(DataControl.get("is_use_swing_ui_pro", true));
             isAutoStartCheckBox.setSelected(AutoStart.isAutoStart());
 
             downloader.updateBackground();

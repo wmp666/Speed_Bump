@@ -200,7 +200,7 @@ public abstract class AbstractTask extends JPanel {
         //添加拖拽操作
         DragSource dragSource = DragSource.getDefaultDragSource();
 
-        dragSource.createDefaultDragGestureRecognizer(this, DnDConstants.ACTION_COPY,
+        dragSource.createDefaultDragGestureRecognizer(iconPanel, DnDConstants.ACTION_COPY,
                 dge -> {
                     if (!isFinally) {
                         return;
@@ -260,6 +260,9 @@ public abstract class AbstractTask extends JPanel {
                         logger.error("拖拽文件操作失败", ex);
                     }
                 });
+
+        iconPanel.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
 
         // 并且为了确保初始显示正确，在窗口完全展示后再调用一次
         SwingUtilities.invokeLater(this::updateNameLabel);
