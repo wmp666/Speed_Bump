@@ -5,7 +5,7 @@ import com.formdev.flatlaf.util.ColorFunctions;
 import com.wmp.downloader.newArchitecture.abstractTask.AbstractParser;
 import com.wmp.downloader.tools.file.DataControl;
 import com.wmp.speed_bump.common.background.tools.StringFormat;
-import com.wmp.speed_bump.common.background.tools.DynamicConverterTask;
+import com.wmp.speed_bump.common.background.tools.TaskRunnable;
 import com.wmp.speed_bump.common.background.tools.resource.control.IconControl;
 import com.wmp.speed_bump.platform.ui.swing.tools.ThemeChanger;
 import com.wmp.downloader.ui.FunctionDialog;
@@ -30,7 +30,7 @@ public abstract class LinkFileInfoPanel extends AbstractLinkInfoPanel {
     protected JButton editButton;
     protected JLabel modeLabel;
 
-    protected final DynamicConverterTask task = () -> {
+    protected final TaskRunnable task = () -> {
         if (DataControl.get("theme_type", "light").equals("dark"))
             mainPanel.setBackground(ColorFunctions.lighten(UIManager.getColor("Panel.background"), 0.1f));
         else

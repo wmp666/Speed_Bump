@@ -9,36 +9,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e26adb01-3985-464d-8125-217249e16a2b" name="更改" comment="将任务拖拽点改到图标上&#10;设置项:忽略拓展兼容问题&#10;删除Mica相关代码&#10;部分内容优化">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Speed_Bump.iml" beforeDir="false" afterPath="$PROJECT_DIR$/Speed_Bump.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/ParserTaskInfo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/ParserTaskInfo.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/abstractTask/AbstractTask.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/abstractTask/AbstractTask.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/ui/mainFrame/mainPanels/AboutPanel.form" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/ui/mainFrame/mainPanels/AboutPanel.form" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/ui/mainFrame/mainPanels/AboutPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/ui/mainFrame/mainPanels/AboutPanel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/ui/mainFrame/mainPanels/PluginParserPanel.form" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/ui/mainFrame/mainPanels/PluginParserPanel.form" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/ui/mainFrame/mainPanels/PluginParserPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/ui/mainFrame/mainPanels/PluginParserPanel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/ui/mainFrame/mainPanels/SettingsPanel.form" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/ui/mainFrame/mainPanels/SettingsPanel.form" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/ui/mainFrame/mainPanels/SettingsPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/ui/mainFrame/mainPanels/SettingsPanel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/downloader/ui/FunctionDialog.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/wmp/downloader/ui/FunctionDialog.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/downloader/ui/TrayMenu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/wmp/downloader/ui/TrayMenu.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/speed_bump/common/background/resource/laug/laug.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/wmp/speed_bump/common/background/resource/laug/laug.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/speed_bump/common/background/resource/laug/laug_en_US.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/wmp/speed_bump/common/background/resource/laug/laug_en_US.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/speed_bump/common/background/resource/laug/laug_ja_JP.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/wmp/speed_bump/common/background/resource/laug/laug_ja_JP.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/speed_bump/common/background/resource/laug/laug_ru_RU.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/wmp/speed_bump/common/background/resource/laug/laug_ru_RU.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/speed_bump/common/background/resource/laug/laug_zh_HK.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/wmp/speed_bump/common/background/resource/laug/laug_zh_HK.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/speed_bump/common/background/resource/laug/laug_zh_TW.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/wmp/speed_bump/common/background/resource/laug/laug_zh_TW.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/speed_bump/common/background/tools/AppInfo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/wmp/speed_bump/common/background/tools/AppInfo.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/speed_bump/platform/test/MicaWindowDemo.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/speed_bump/platform/ui/swing/UIStart.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/wmp/speed_bump/platform/ui/swing/UIStart.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/speed_bump/platform/ui/swing/tools/DialogBackdrop.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/speed_bump/platform/ui/swing/tools/FlyoutMenu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/wmp/speed_bump/platform/ui/swing/tools/FlyoutMenu.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/speed_bump/platform/ui/swing/tools/WindowBackdrop.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/speed_bump/platform/ui/swing/window/PreloadDialog.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/wmp/speed_bump/platform/ui/swing/window/PreloadDialog.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/wmp/speed_bump/platform/ui/swing/window/WelcomePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/wmp/speed_bump/platform/ui/swing/window/WelcomePage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/减速带.iss" beforeDir="false" afterPath="$PROJECT_DIR$/减速带.iss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/文档/减速带更新.md" beforeDir="false" afterPath="$PROJECT_DIR$/文档/减速带更新.md" afterDir="false" />
-    </list>
+    <list default="true" id="e26adb01-3985-464d-8125-217249e16a2b" name="更改" comment="修复任务页的部分问题" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -104,61 +75,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000083738435126" />
-      <entry key="S2" value="1.0603651327374435" />
-      <entry key="S5" value="1.4517286920710628" />
-      <entry key="S10" value="2.034950693066393" />
-      <entry key="S30" value="3.2916391156631266" />
-      <entry key="S60" value="4.016702248973841" />
-      <entry key="M2" value="4.646906298399662" />
-      <entry key="M5" value="5.714651210983332" />
-      <entry key="M10" value="7.147174673328857" />
-      <entry key="M15" value="8.458344064592852" />
-      <entry key="M30" value="12.743610912197665" />
-      <entry key="H1" value="19.395929471691584" />
-      <entry key="H2" value="25.782110557422968" />
-      <entry key="H4" value="30.286763016502594" />
-      <entry key="D1" value="34.95044685285514" />
-      <entry key="W1" value="35.847482154273905" />
+      <entry key="MS100" value="1.5073960966242219E-27" />
+      <entry key="MS500" value="4.327139340764012E-6" />
+      <entry key="S2" value="0.054217950033373034" />
+      <entry key="S5" value="0.4401539109940604" />
+      <entry key="S10" value="0.9257294198795019" />
+      <entry key="S30" value="1.549142694174349" />
+      <entry key="S60" value="2.0163198684234214" />
+      <entry key="M2" value="3.546975290127739" />
+      <entry key="M5" value="7.503228876105482" />
+      <entry key="M10" value="12.351649045589662" />
+      <entry key="M15" value="16.679229285346935" />
+      <entry key="M30" value="29.56510149857007" />
+      <entry key="H1" value="55.9646693112356" />
+      <entry key="H2" value="92.8042220020648" />
+      <entry key="H4" value="126.6557978000221" />
+      <entry key="D1" value="169.27968796432086" />
+      <entry key="W1" value="178.4156137968262" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="2.2346914299166264E-83" />
-      <entry key="S5" value="1.1457190968834866E-33" />
-      <entry key="S10" value="4.640465286348852E-17" />
-      <entry key="S30" value="5.662745959736322E-6" />
-      <entry key="S60" value="0.0033722146928730963" />
-      <entry key="M2" value="0.09022827446283105" />
-      <entry key="M5" value="1.027516484742865" />
-      <entry key="M10" value="2.949478950089778" />
-      <entry key="M15" value="4.692363618309141" />
-      <entry key="M30" value="9.78849154411741" />
-      <entry key="H1" value="17.178215343278847" />
-      <entry key="H2" value="24.094016467997953" />
-      <entry key="H4" value="28.92002025108625" />
-      <entry key="D1" value="33.88590896627484" />
-      <entry key="W1" value="34.83817536507302" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0000000004129268" />
+      <entry key="S30" value="1.0022447261788432" />
+      <entry key="S60" value="1.1144931071423039" />
+      <entry key="M2" value="1.8270886471502292" />
+      <entry key="M5" value="3.887268968420869" />
+      <entry key="M10" value="6.096648859161727" />
+      <entry key="M15" value="7.922603943476048" />
+      <entry key="M30" value="15.096866143546592" />
+      <entry key="H1" value="34.430363347380684" />
+      <entry key="H2" value="64.26230412215597" />
+      <entry key="H4" value="92.81757750636494" />
+      <entry key="D1" value="129.6317212618483" />
+      <entry key="W1" value="137.61307870228703" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8827029962906549" />
-      <entry key="MS500" value="0.9753581162589255" />
-      <entry key="S2" value="1.0406862980354674" />
-      <entry key="S5" value="1.4152333811812394" />
-      <entry key="S10" value="2.0015940877564082" />
-      <entry key="S30" value="3.2733745849526215" />
-      <entry key="S60" value="4.009088569633386" />
-      <entry key="M2" value="4.728691614100727" />
-      <entry key="M5" value="6.728811560886379" />
-      <entry key="M10" value="10.079551018223789" />
-      <entry key="M15" value="13.131625439914362" />
-      <entry key="M30" value="22.50882544487971" />
-      <entry key="H1" value="36.55190512020797" />
-      <entry key="H2" value="49.86002862168648" />
-      <entry key="H4" value="59.19700383411073" />
-      <entry key="D1" value="68.83443039366473" />
-      <entry key="W1" value="70.68537438319666" />
+      <entry key="MS100" value="6.347877454588901E-24" />
+      <entry key="MS500" value="2.2961051409269483E-5" />
+      <entry key="S2" value="0.0881633417375085" />
+      <entry key="S5" value="0.6505631728032301" />
+      <entry key="S10" value="1.3682816367261166" />
+      <entry key="S30" value="2.3075909698709456" />
+      <entry key="S60" value="2.9930688652748763" />
+      <entry key="M2" value="5.282264683980561" />
+      <entry key="M5" value="11.329960041370875" />
+      <entry key="M10" value="18.405464871577454" />
+      <entry key="M15" value="24.56621821811619" />
+      <entry key="M30" value="44.63057527596211" />
+      <entry key="H1" value="90.36045414051007" />
+      <entry key="H2" value="157.03384145626475" />
+      <entry key="H4" value="219.44937151677004" />
+      <entry key="D1" value="298.9057163212213" />
+      <entry key="W1" value="316.0278260623554" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -211,7 +182,7 @@
     "project.structure.last.edited": "工件",
     "project.structure.proportion": "0.15426998",
     "project.structure.side.proportion": "0.26498002",
-    "settings.editor.selected.configurable": "settings.sync",
+    "settings.editor.selected.configurable": "preferences.rainbow.brackets.root",
     "应用程序.BTTest.executor": "Run",
     "应用程序.BiliVideoInfo.executor": "Run",
     "应用程序.BilibiliQRLoginWithJsoup.executor": "Run",
@@ -464,8 +435,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="重写TrayIcon右键菜单&#10;修复网络问题导致的拓展页打开问题&#10;。。。" />
-    <MESSAGE value="重写TrayIcon右键菜单&#10;修复网络问题导致的拓展页打开问题" />
     <MESSAGE value="更新文档" />
     <MESSAGE value="增加一个不能用的搜索框&#10;修复初次使用时，错误的当前语言提示" />
     <MESSAGE value="增加一个不能用的搜索框&#10;修复初次使用时，错误的当前语言提示&#10;跟进UI分离" />
@@ -489,7 +458,9 @@
     <MESSAGE value="跟进框架" />
     <MESSAGE value="跟进框架（迁移部分文件）&#10;更新软件协议" />
     <MESSAGE value="更新文件" />
-    <option name="LAST_COMMIT_MESSAGE" value="更新文件" />
+    <MESSAGE value="将任务拖拽点改到图标上&#10;设置项:忽略拓展兼容问题&#10;删除Mica相关代码&#10;部分内容优化" />
+    <MESSAGE value="修复任务页的部分问题" />
+    <option name="LAST_COMMIT_MESSAGE" value="修复任务页的部分问题" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -510,11 +481,6 @@
           <option name="timeStamp" value="16" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/ui/task/http/HTTPParser.java</url>
-          <line>52</line>
-          <option name="timeStamp" value="19" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/../DownLoader_plugin/Image_Converter/src/com/wmp/processing/imageFormat/Processing.java</url>
           <line>85</line>
           <option name="timeStamp" value="31" />
@@ -526,13 +492,28 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/ui/mainFrame/mainPanels/SettingsPanel.java</url>
-          <line>219</line>
+          <line>220</line>
           <option name="timeStamp" value="36" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/abstractTask/AbstractTask.java</url>
+          <line>181</line>
+          <option name="timeStamp" value="38" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/ui/mainFrame/statusPanel/StatusPanel.java</url>
+          <line>134</line>
+          <option name="timeStamp" value="40" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/ui/mainFrame/mainPanels/TaskPanel.java</url>
+          <line>46</line>
+          <option name="timeStamp" value="43" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/src/com/wmp/downloader/newArchitecture/abstractTask/linkInfoPanel/LinkFolderInfoPanel.java</url>
           <line>165</line>
-          <properties class="com.wmp.downloader.newArchitecture.abstractTask.linkInfoPanel.LinkFolderInfoPanel">
+          <properties class="com.wmp.downloader.newArchitecture.abstractTask.linkInfoPanel.LinkFolderInfoPanel" method="getJsonInfo">
             <option name="EMULATED" value="true" />
             <option name="WATCH_EXIT" value="false" />
           </properties>

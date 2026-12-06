@@ -5,6 +5,7 @@ import com.formdev.flatlaf.util.ColorFunctions;
 import com.wmp.downloader.newArchitecture.abstractTask.AbstractTask;
 import com.wmp.speed_bump.common.background.tools.StringFormat;
 import com.wmp.downloader.tools.file.DataControl;
+import com.wmp.speed_bump.common.background.tools.TaskControl;
 import com.wmp.speed_bump.common.background.tools.resource.control.IconControl;
 import com.wmp.downloader.ui.Downloader;
 
@@ -128,8 +129,8 @@ public class StatusPanel extends JPanel {
      */
     private void updateTaskStatus() {
         if (taskStatusLabel == null) return;
-        int total = downloader.taskList.size();
-        long run = downloader.taskList.stream().filter(AbstractTask::isRunning).count();
+        int total = TaskControl.taskList.size();
+        long run = TaskControl.taskList.stream().filter(AbstractTask::isRunning).count();
         if (total == lastTotal && run == lastRun) return;
         lastTotal = total;
         lastRun = run;

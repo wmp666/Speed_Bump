@@ -1,4 +1,4 @@
-package com.wmp.downloader.tools.download;
+package com.wmp.downloader.newArchitecture.ui.task.gopeed;
 
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;

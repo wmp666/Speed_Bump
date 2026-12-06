@@ -5,7 +5,7 @@ import com.formdev.flatlaf.extras.FlatAnimatedLafChange;
 import com.formdev.flatlaf.swingx.FlatSwingXDefaultsAddon;
 import com.formdev.flatlaf.themes.FlatMacDarkLaf;
 import com.formdev.flatlaf.themes.FlatMacLightLaf;
-import com.wmp.speed_bump.common.background.tools.DynamicConverterTask;
+import com.wmp.speed_bump.common.background.tools.TaskRunnable;
 import com.wmp.speed_bump.common.background.tools.StringFormat;
 import com.wmp.downloader.tools.file.DataControl;
 import com.wmp.speed_bump.common.background.tools.resource.control.IconControl;
@@ -20,7 +20,7 @@ import java.util.List;
 
 public class ThemeChanger {
 
-    private static final List<DynamicConverterTask> dynamicConverterTasks = new ArrayList<>();
+    private static final List<TaskRunnable> TASK_RUNNABLES = new ArrayList<>();
     private static final SBLogger logger = SBLogger.getLogger(ThemeChanger.class);
     private static final Timer timer = new Timer(1000, e -> easyThemeRefresh());
     private static String theme = "";
@@ -91,8 +91,8 @@ public class ThemeChanger {
      * @param tasks 动态转换任务
      */
 
-    public static DynamicConverterTask[] addInDynamicConverter(DynamicConverterTask... tasks) {
-        dynamicConverterTasks.addAll(List.of(tasks));
+    public static TaskRunnable[] addInDynamicConverter(TaskRunnable... tasks) {
+        TASK_RUNNABLES.addAll(List.of(tasks));
         for (var t : tasks)
             try {
                 t.task();
@@ -101,8 +101,8 @@ public class ThemeChanger {
         return tasks;
     }
 
-    public static void removeDynamicConverter(DynamicConverterTask... tasks) {
-        dynamicConverterTasks.removeAll(List.of(tasks));
+    public static void removeDynamicConverter(TaskRunnable... tasks) {
+        TASK_RUNNABLES.removeAll(List.of(tasks));
     }
 
     /**
@@ -111,8 +111,8 @@ public class ThemeChanger {
      * <p>供调用方通过「注册前后取差集」的方式，把某一批组件注册过的任务原样收回来。
      * 返回副本而不是内部列表本身，避免调用方在遍历时并发修改/被 1000ms 的主题定时器改到。</p>
      */
-    public static List<DynamicConverterTask> dynamicConverterTasksSnapshot() {
-        return new ArrayList<>(dynamicConverterTasks);
+    public static List<TaskRunnable> dynamicConverterTasksSnapshot() {
+        return new ArrayList<>(TASK_RUNNABLES);
     }
 
 
@@ -120,7 +120,7 @@ public class ThemeChanger {
      * 运行动态转换部分组件在不同主题下的状态
      */
     public static void runDynamicConverters() {
-        for (var task : dynamicConverterTasks) task.task();
+        for (var task : TASK_RUNNABLES) task.task();
     }
 
     private static void changer(Object newTheme) {

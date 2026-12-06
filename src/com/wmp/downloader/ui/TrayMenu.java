@@ -1,12 +1,9 @@
 package com.wmp.downloader.ui;
 
 import com.wmp.downloader.newArchitecture.abstractTask.AbstractTask;
-import com.wmp.speed_bump.common.background.tools.StringFormat;
-import com.wmp.speed_bump.common.background.tools.TestFunctionControl;
-import com.wmp.speed_bump.common.background.tools.DynamicConverterTask;
+import com.wmp.speed_bump.common.background.tools.*;
 import com.wmp.speed_bump.platform.ui.swing.tools.FlyoutMenu;
 import com.wmp.speed_bump.common.background.tools.resource.control.IconControl;
-import com.wmp.speed_bump.common.background.tools.SBLogger;
 
 import javax.swing.*;
 import java.awt.*;
@@ -44,7 +41,7 @@ public class TrayMenu {
     private final FlyoutMenu.Item aboutItem;
     private final FlyoutMenu.Item exitItem;
 
-    private DynamicConverterTask[] iconTasks = new DynamicConverterTask[0];
+    private TaskRunnable[] iconTasks = new TaskRunnable[0];
 
     /**
      * 本次点击是否已经在「按下」时弹出过菜单，用于避免同一击在松开时再次弹出
@@ -142,14 +139,14 @@ public class TrayMenu {
     public void dispose() {
         menu.dispose();
         IconControl.removeInDynamicConverter(iconTasks);
-        iconTasks = new DynamicConverterTask[0];
+        iconTasks = new TaskRunnable[0];
     }
 
     /**
      * 刷新菜单内与运行状态相关的部分（任务数量、置顶勾选、按钮可用性）。
      */
     private void refreshState() {
-        List<AbstractTask> tasks = List.copyOf(frame.taskList);
+        List<AbstractTask> tasks = List.copyOf(TaskControl.taskList);
         long running = tasks.stream().filter(AbstractTask::isRunning).count();
         long pending = tasks.stream().filter(task -> !task.isFinally() && !task.isRunning()).count();
 
@@ -182,7 +179,7 @@ public class TrayMenu {
     }
 
     private void startAllTasks() {
-        for (AbstractTask task : List.copyOf(frame.taskList)) {
+        for (AbstractTask task : List.copyOf(TaskControl.taskList)) {
             if (!task.isFinally() && !task.isRunning()) {
                 task.start();
             }
@@ -190,7 +187,7 @@ public class TrayMenu {
     }
 
     private void pauseAllTasks() {
-        for (AbstractTask task : List.copyOf(frame.taskList)) {
+        for (AbstractTask task : List.copyOf(TaskControl.taskList)) {
             if (task.isRunning()) {
                 task.stop();
             }

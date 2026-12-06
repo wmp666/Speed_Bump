@@ -1,4 +1,4 @@
-package com.wmp.downloader.tools;
+package com.wmp.speed_bump.platform.background.pc.tools.web;
 
 import javax.net.ssl.HttpsURLConnection;
 import javax.net.ssl.SSLContext;

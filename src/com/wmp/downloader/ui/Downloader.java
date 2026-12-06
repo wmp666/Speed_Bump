@@ -11,9 +11,7 @@ import com.wmp.downloader.newArchitecture.ui.mainFrame.mainPanels.SettingsPanel;
 import com.wmp.downloader.newArchitecture.ui.mainFrame.mainPanels.SpecialSettingsPanel;
 import com.wmp.downloader.newArchitecture.ui.mainFrame.mainPanels.TaskPanel;
 import com.wmp.downloader.newArchitecture.ui.mainFrame.testFrame.TestControlDialog;
-import com.wmp.speed_bump.common.background.tools.StringFormat;
-import com.wmp.speed_bump.common.background.tools.TestFunctionControl;
-import com.wmp.speed_bump.common.background.tools.DynamicConverterTask;
+import com.wmp.speed_bump.common.background.tools.*;
 import com.wmp.downloader.tools.file.DataControl;
 import com.wmp.speed_bump.common.background.tools.resource.control.IconControl;
 import com.wmp.speed_bump.platform.ui.swing.tools.ThemeChanger;
@@ -22,7 +20,6 @@ import com.wmp.speed_bump.common.ui.ToastMessage;
 import com.wmp.speed_bump.platform.ui.swing.tools.UITools;
 import com.wmp.downloader.tools.update.GetUpdateInfo;
 import com.wmp.speed_bump.platform.ui.swing.components.SearchTextField;
-import com.wmp.speed_bump.common.background.tools.SBLogger;
 import org.jdesktop.swingx.JXBusyLabel;
 
 import javax.swing.*;
@@ -50,8 +47,7 @@ public class Downloader extends JFrame implements WindowListener{
     public static Downloader mainFrame;
     public static TrayIcon trayIcon;
     public static TrayMenu trayMenu;
-    public final List<AbstractTask> taskList = new ArrayList<>();
-    public final List<AbstractTask> taskFinalyTipList = new ArrayList<>();
+
     public final GridBagConstraints gbc = new GridBagConstraints();
 
     public JPanel UIPanel;
@@ -93,42 +89,12 @@ public class Downloader extends JFrame implements WindowListener{
         updateBackground();
         updateChildBounds(); // FIX 使用统一方法
     });
-    public final Timer taskListener = new Timer(100, e -> {
-        taskList.removeIf(DownloadTask ->
-        {
-            if (DownloadTask.isCanExit()) {
-                // 界面上的移除走 TaskPanel：任务页是懒加载的，这里要容忍它还没被构建
-                if (taskPanelInstance != null) taskPanelInstance.removeTask(DownloadTask);
-                taskFinalyTipList.remove(DownloadTask);
-                return true;
-            } else return false;
-        });
-        taskList.forEach(urlDownloadTask -> {
-            if (urlDownloadTask.isFinally() && !taskFinalyTipList.contains(urlDownloadTask)) {
-                taskFinalyTipList.add(urlDownloadTask);
-                Thread.ofVirtual().start(urlDownloadTask::runWhenFinally);
-                ToastMessage.show(this,
-                    String.format(StringFormat.translate("task", "task.download_task.success.confirm"), urlDownloadTask.getFileName()),
-                    ToastMessage.SUCCESS);
-                /*if (SystemTray.isSupported()) {
-                    trayIcon.displayMessage(null,
-                                String.format(StringFormat.translate("task", "task.download_task.success.confirm"), urlDownloadTask.getFileName()),
-                                TrayIcon.MessageType.INFO);
-                    }*/
-            }
-        });
-    });
+
 
 
     public Downloader() {
 
         mainFrame = this;
-
-        taskListener.start();
-
-
-        //this.getRootPane().putClientProperty("JRootPane.fullWindowContent", true);
-        //this.getRootPane().setBackground( new Color( 0, 0, 0, 0 ) );
 
         this.setTitle(StringFormat.translate("common", "app_name"));
         this.setContentPane(UIPanel);
@@ -254,7 +220,7 @@ public class Downloader extends JFrame implements WindowListener{
      * 主界面即将隐藏：清掉懒加载状态与已经构建好的面板内容。
      *
      * <p>由 {@link #setVisible(boolean)} 的 {@code false} 分支调用。清掉的只是<strong>界面</strong>：
-     * 下载任务本身放在 {@link #taskList} 里照常运行，重开时再从任务列表重建显示。</p>
+     * 下载任务本身放在 {@link TaskControl#setListenerFunction(TaskControl.TaskListener)} 里照常运行，重开时再从任务列表重建显示。</p>
      *
      * <p>可重复调用：{@code setVisible(false)} 有可能被连着调两次，第二次直接返回。</p>
      */
@@ -359,7 +325,7 @@ public class Downloader extends JFrame implements WindowListener{
      * 某个面板在初始化时注册过的动态转换器任务，用于重载前原样注销。
      * 见 {@link #resetLazyLoadState()}。
      */
-    private record PanelDynamicTasks(DynamicConverterTask[] icon, DynamicConverterTask[] theme) {
+    private record PanelDynamicTasks(TaskRunnable[] icon, TaskRunnable[] theme) {
     }
 
     /** 是否已经登记过懒加载计划；用于区分「首次登记」与「重开后的重载」 */
@@ -493,8 +459,8 @@ public class Downloader extends JFrame implements WindowListener{
             @Override
             protected Void doInBackground() {
                 // 面板初始化可能会注册动态转换器，这里把注册前后的差集收好
-                List<DynamicConverterTask> iconBefore = new ArrayList<>(IconControl.dynamicConverterTasks);
-                List<DynamicConverterTask> themeBefore = ThemeChanger.dynamicConverterTasksSnapshot();
+                List<TaskRunnable> iconBefore = new ArrayList<>(IconControl.TASK_RUNNABLES);
+                List<TaskRunnable> themeBefore = ThemeChanger.dynamicConverterTasksSnapshot();
                 try {
                     run.run();
                 } finally {
@@ -530,16 +496,16 @@ public class Downloader extends JFrame implements WindowListener{
      * <p>跑在工作线程上，与 {@link #resetLazyLoadState()} 在 EDT 上的注销动作
      * 由「懒加载只发生一次、重载必然在它之后」的顺序隔开，不会并发。</p>
      */
-    private void captureDynamicTasks(List<DynamicConverterTask> iconBefore,
-                                     List<DynamicConverterTask> themeBefore) {
-        List<DynamicConverterTask> iconAdded = new ArrayList<>(IconControl.dynamicConverterTasks);
+    private void captureDynamicTasks(List<TaskRunnable> iconBefore,
+                                     List<TaskRunnable> themeBefore) {
+        List<TaskRunnable> iconAdded = new ArrayList<>(IconControl.TASK_RUNNABLES);
         iconAdded.removeAll(iconBefore);
-        List<DynamicConverterTask> themeAdded = ThemeChanger.dynamicConverterTasksSnapshot();
+        List<TaskRunnable> themeAdded = ThemeChanger.dynamicConverterTasksSnapshot();
         themeAdded.removeAll(themeBefore);
         if (iconAdded.isEmpty() && themeAdded.isEmpty()) return;
         panelDynamicTasks.add(new PanelDynamicTasks(
-                iconAdded.toArray(DynamicConverterTask[]::new),
-                themeAdded.toArray(DynamicConverterTask[]::new)));
+                iconAdded.toArray(TaskRunnable[]::new),
+                themeAdded.toArray(TaskRunnable[]::new)));
     }
 
     private void initPluginParserComponents() {
@@ -1151,7 +1117,7 @@ public class Downloader extends JFrame implements WindowListener{
         }
         Thread.ofVirtual().start(() -> {
             for (var task : tasks) {
-                taskList.add(task);
+                TaskControl.taskList.add(task);
 
                 // 界面部分交给任务页；任务页是懒加载的，可能还没被构建
                 if (taskPanelInstance != null) taskPanelInstance.addTask(task);
@@ -1164,7 +1130,7 @@ public class Downloader extends JFrame implements WindowListener{
     public void addDownloadTask(CreateTaskPanel createTaskPanel) {
         Thread.ofVirtual().start(()->{
             createTaskPanel.getDownloadTasks().forEach(taskPanel -> {
-                taskList.add(taskPanel);
+                TaskControl.taskList.add(taskPanel);
 
                 if (taskPanelInstance != null) taskPanelInstance.addTask(taskPanel);
 

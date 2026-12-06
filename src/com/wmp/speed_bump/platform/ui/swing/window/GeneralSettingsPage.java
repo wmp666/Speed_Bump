@@ -2,8 +2,8 @@ package com.wmp.speed_bump.platform.ui.swing.window;
 
 import com.formdev.flatlaf.util.SystemFileChooser;
 import com.wmp.downloader.tools.file.DataControl;
+import com.wmp.speed_bump.common.background.tools.TaskRunnable;
 import com.wmp.speed_bump.common.background.tools.platform.AutoStart;
-import com.wmp.speed_bump.common.background.tools.DynamicConverterTask;
 import com.wmp.speed_bump.common.background.tools.resource.control.IconControl;
 import com.wmp.speed_bump.common.background.tools.StringFormat;
 import com.wmp.speed_bump.common.ui.components.MultiplePanel;
@@ -58,7 +58,7 @@ final class GeneralSettingsPage extends MultiplePanel implements SettingsPage {
     private JCheckBox checkUpdateCheckBox;
 
     /** 注册给 IconControl 的动态图标任务，窗口销毁时要摘掉，避免任务列表越积越多 */
-    private DynamicConverterTask[] iconTasks;
+    private TaskRunnable[] iconTasks;
 
     private WelcomePageHost host;
 

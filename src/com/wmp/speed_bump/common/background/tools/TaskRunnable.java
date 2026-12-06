@@ -1,5 +1,5 @@
 package com.wmp.speed_bump.common.background.tools;
 
-public interface DynamicConverterTask {
+public interface TaskRunnable {
     void task();
 }

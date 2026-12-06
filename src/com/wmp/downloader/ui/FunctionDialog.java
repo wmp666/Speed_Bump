@@ -4,7 +4,7 @@ import com.formdev.flatlaf.themes.FlatMacDarkLaf;
 import com.formdev.flatlaf.util.ColorFunctions;
 import com.wmp.downloader.tools.file.DataControl;
 import com.wmp.speed_bump.common.background.tools.StringFormat;
-import com.wmp.speed_bump.common.background.tools.DynamicConverterTask;
+import com.wmp.speed_bump.common.background.tools.TaskRunnable;
 import com.wmp.speed_bump.platform.ui.swing.tools.ThemeChanger;
 import raven.modal.ModalDialog;
 import raven.modal.component.SimpleModalBorder;
@@ -50,7 +50,7 @@ public class FunctionDialog extends JDialog {
         if (parent != null)
             this.setLocationRelativeTo(parent);
     });
-    private final DynamicConverterTask task = () -> {
+    private final TaskRunnable task = () -> {
         if (DataControl.get("theme_type", "light").equals("dark"))
             ButtonsPanel.setBackground(ColorFunctions.lighten(UIManager.getColor("Panel.background"), 0.1f));
         else

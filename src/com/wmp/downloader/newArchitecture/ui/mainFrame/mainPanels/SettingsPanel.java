@@ -1,6 +1,7 @@
 package com.wmp.downloader.newArchitecture.ui.mainFrame.mainPanels;
 
 import com.formdev.flatlaf.util.SystemFileChooser;
+import com.wmp.downloader.tools.file.FileOperation;
 import com.wmp.speed_bump.common.background.tools.StringFormat;
 import com.wmp.speed_bump.common.background.tools.TestFunctionControl;
 import com.wmp.downloader.tools.file.DataControl;
@@ -383,7 +384,7 @@ public class SettingsPanel {
 
         dataPathButton.addActionListener(e -> {
             try {
-                Desktop.getDesktop().open(DataControl.getDataPath());
+                FileOperation.openFile(DataControl.getDataPath());
             } catch (IOException ex) {
                 logger.error("文件打开失败", ex);
             }
@@ -391,7 +392,7 @@ public class SettingsPanel {
 
         downloadFilesPathButton.addActionListener(e -> {
             try {
-                Desktop.getDesktop().open(DataControl.getDownloadFilePath());
+                FileOperation.openFile(DataControl.getDownloadFilePath());
             } catch (IOException ex) {
                 logger.error("文件打开失败", ex);
             }

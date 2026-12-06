@@ -1,7 +1,7 @@
 package com.wmp.speed_bump.common.background.tools.resource.control;
 
 import com.wmp.downloader.tools.file.DataControl;
-import com.wmp.speed_bump.common.background.tools.DynamicConverterTask;
+import com.wmp.speed_bump.common.background.tools.TaskRunnable;
 import com.wmp.speed_bump.common.background.tools.SBLogger;
 import com.wmp.speed_bump.common.ui.components.MultipleIcon;
 import com.wmp.speed_bump.platform.PlatformClassControl;
@@ -27,7 +27,7 @@ public interface IconControl<T>{
             "com.wmp.speed_bump.platform.background.%s.resource.control.IconControl", PlatformClassControl.Type.BACKGROUND_SIMPLE).create();
 
 
-    List<DynamicConverterTask> dynamicConverterTasks = new ArrayList<>();
+    List<TaskRunnable> TASK_RUNNABLES = new ArrayList<>();
 
     static <K> K getIcon(String key) {
         return INSTANCE.getIconInstance(key).getIcon();
@@ -64,8 +64,8 @@ public interface IconControl<T>{
      *
      * @param tasks 图标转换任务，将设置图标的代码写在此处
      */
-    static DynamicConverterTask[] addInDynamicConverter(DynamicConverterTask... tasks) {
-        dynamicConverterTasks.addAll(java.util.List.of(tasks));
+    static TaskRunnable[] addInDynamicConverter(TaskRunnable... tasks) {
+        TASK_RUNNABLES.addAll(java.util.List.of(tasks));
         for (var task : tasks) {
             try {
                 task.task();
@@ -75,8 +75,8 @@ public interface IconControl<T>{
         return tasks;
     }
 
-    static void removeInDynamicConverter(DynamicConverterTask... tasks) {
-        dynamicConverterTasks.removeAll(List.of(tasks));
+    static void removeInDynamicConverter(TaskRunnable... tasks) {
+        TASK_RUNNABLES.removeAll(List.of(tasks));
     }
 
 
@@ -84,7 +84,7 @@ public interface IconControl<T>{
      * 运行动态转换图标任务
      */
     static void runDynamicConverters() {
-        for (var task : dynamicConverterTasks) {
+        for (var task : TASK_RUNNABLES) {
             try {
                 task.task();
             } catch (Exception e) {

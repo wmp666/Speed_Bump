@@ -1,6 +1,6 @@
 package com.wmp.speed_bump.platform.ui.swing.tools.fluent;
 
-import com.wmp.speed_bump.common.background.tools.DynamicConverterTask;
+import com.wmp.speed_bump.common.background.tools.TaskRunnable;
 import com.wmp.speed_bump.platform.ui.swing.tools.ThemeChanger;
 
 import java.util.ArrayList;
@@ -13,11 +13,11 @@ import java.util.WeakHashMap;
  *
  * <h3>复用已有的主题回调，而不是另建一套</h3>
  * <p>本项目已有 {@link ThemeChanger#addInDynamicConverter}——组件注册一个
- * {@link DynamicConverterTask}，主题变化时被回调。本类直接挂接它，
+ * {@link TaskRunnable}，主题变化时被回调。本类直接挂接它，
  * 于是自绘组件不需要知道主题是怎么切的。</p>
  *
  * <h3>为什么还要自己维护一张弱引用表</h3>
- * <p>{@code DynamicConverterTask} 列表是强引用的，而本项目的任务卡片、
+ * <p>{@code TaskRunnable} 列表是强引用的，而本项目的任务卡片、
  * 拓展列表项都是<b>反复创建与销毁</b>的。如果每个实例都往 ThemeChanger 里塞一个任务，
  * 被销毁的组件会永远留在列表里——典型的内存泄漏，而且泄漏量随下载任务数增长。</p>
  *

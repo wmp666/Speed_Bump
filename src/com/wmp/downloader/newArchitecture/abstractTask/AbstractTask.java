@@ -4,7 +4,9 @@ import com.alibaba.fastjson2.JSONObject;
 import com.formdev.flatlaf.util.ColorFunctions;
 import com.wmp.downloader.newArchitecture.abstractTask.downloadTask.StatusTipPanel;
 import com.wmp.downloader.tools.file.DataControl;
-import com.wmp.speed_bump.common.background.tools.DynamicConverterTask;
+import com.wmp.downloader.tools.file.FileOperation;
+import com.wmp.speed_bump.common.background.tools.TaskControl;
+import com.wmp.speed_bump.common.background.tools.TaskRunnable;
 import com.wmp.speed_bump.common.background.tools.StringFormat;
 import com.wmp.speed_bump.common.background.tools.resource.control.IconControl;
 import com.wmp.speed_bump.common.background.tools.SBLogger;
@@ -51,8 +53,8 @@ public abstract class AbstractTask extends JPanel {
     protected int startCount = 0;
     private String originalFileName;
     protected JSONObject jsonObject;
-    private DynamicConverterTask[] IconDynamicConverterTasks;
-    private DynamicConverterTask[] ThemeDynamicConverterTasks;
+    private TaskRunnable[] iconTaskRunnables;
+    private TaskRunnable[] themeTaskRunnables;
 
     private final ArrayList<StatusTipPanel> statusTipPanelArrayList = new ArrayList<>();
 
@@ -82,7 +84,7 @@ public abstract class AbstractTask extends JPanel {
 
         UITools.setScrollPaneUnOpaque(infoScrollPane);
 
-        ThemeDynamicConverterTasks = ThemeChanger.addInDynamicConverter(
+        themeTaskRunnables = ThemeChanger.addInDynamicConverter(
                 () -> {
                     Color base = UIManager.getColor("Panel.background");
                     Color adjusted = DataControl.get("theme_type", "light").equals("dark")
@@ -100,7 +102,7 @@ public abstract class AbstractTask extends JPanel {
         nameLabel.putClientProperty("FlatLaf.style", "font: $h2.font");
 
         //按钮设置
-        IconDynamicConverterTasks = IconControl.addInDynamicConverter(
+        iconTaskRunnables = IconControl.addInDynamicConverter(
                 () -> iconPanel.setIcon(getIcon(iconSize.getFont().getSize())),
                 () -> exitButton.setIcon(IconControl.getIcon("close", iconSize.getFont().getSize())),
                 () -> openButton.setIcon(IconControl.getIcon("file", iconSize.getFont().getSize())),
@@ -118,13 +120,13 @@ public abstract class AbstractTask extends JPanel {
 
                 downloadControlButton.setToolTipText(StringFormat.translate("task", "task.download_task.download_control.pause"));
             }
-            for (var dynamicConverterTask : IconDynamicConverterTasks) {
+            for (var dynamicConverterTask : iconTaskRunnables) {
                 dynamicConverterTask.task();
             }
         });
         openButton.addActionListener(e -> {
             try {
-                Desktop.getDesktop().open(new File(savePath, this.fileName));
+                FileOperation.openFile(new File(savePath, this.fileName));
             } catch (Exception ex) {
                 ToastMessage.show(this, StringFormat.translate("task", "task.download_task.open_file_failed") + "\n" + new File(savePath, this.fileName), ToastMessage.ERROR);
                 logger.error("文件打开失败", ex);
@@ -132,7 +134,7 @@ public abstract class AbstractTask extends JPanel {
         });
         openInFolderButton.addActionListener(e -> {
             try {
-                Desktop.getDesktop().open(savePath);
+                FileOperation.openFile(savePath);
             } catch (Exception ex) {
                 ToastMessage.show(this, StringFormat.translate("task", "task.download_task.open_folder_failed"), ToastMessage.ERROR);
                 logger.error("文件夹打开失败", ex);
@@ -177,8 +179,10 @@ public abstract class AbstractTask extends JPanel {
                     this.setVisible(false);
                     isCanExit = true;
 
-                    IconControl.removeInDynamicConverter(IconDynamicConverterTasks);
-                    ThemeChanger.removeDynamicConverter(ThemeDynamicConverterTasks);
+                    TaskControl.removeTask(this);
+
+                    IconControl.removeInDynamicConverter(iconTaskRunnables);
+                    ThemeChanger.removeDynamicConverter(themeTaskRunnables);
                     //清除已有的进度条
                     ProgressBarsPanel.removeAll();
 
@@ -376,7 +380,7 @@ public abstract class AbstractTask extends JPanel {
         }
 
         downloadControlButton.setToolTipText(StringFormat.translate("task", "task.download_task.download_control.pause"));
-        for (var dynamicConverterTask : IconDynamicConverterTasks) {
+        for (var dynamicConverterTask : iconTaskRunnables) {
             dynamicConverterTask.task();
         }
     }
@@ -395,7 +399,7 @@ public abstract class AbstractTask extends JPanel {
         }
 
         downloadControlButton.setToolTipText(StringFormat.translate("task", "task.download_task.download_control.start"));
-        for (var dynamicConverterTask : IconDynamicConverterTasks) {
+        for (var dynamicConverterTask : iconTaskRunnables) {
             dynamicConverterTask.task();
         }
         return true;

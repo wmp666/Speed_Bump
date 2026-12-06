@@ -1,7 +1,7 @@
 package com.wmp.downloader.newArchitecture.abstractTask.downloadTask;
 
 import com.wmp.speed_bump.common.background.tools.StringFormat;
-import com.wmp.speed_bump.common.background.tools.DynamicConverterTask;
+import com.wmp.speed_bump.common.background.tools.TaskRunnable;
 import com.wmp.speed_bump.common.background.tools.resource.control.IconControl;
 
 import javax.swing.*;
@@ -17,7 +17,7 @@ public class StatusTipPanel extends JPanel {
     public static final Creator DOWNLOAD_FAILED_CREATOR = () -> new StatusTipPanel(IconControl.getIcon("download_failed"), StringFormat.translate("task.download_task.download_failed"), false);
     public static final Creator DOWNLOAD_SUCCESS_CREATOR = () -> new StatusTipPanel(IconControl.getIcon("download_success"), StringFormat.translate("task.download_task.download_success"), false);
 
-    private DynamicConverterTask[] dynamicConverterTask;
+    private TaskRunnable[] taskRunnable;
     private JLabel textLabel = new JLabel();
     private final boolean isCanReset;
 
@@ -33,13 +33,13 @@ public class StatusTipPanel extends JPanel {
         this.setOpaque(false);
 
         JLabel iconLabel = new JLabel(icon);
-        dynamicConverterTask = new DynamicConverterTask[]{
+        taskRunnable = new TaskRunnable[]{
                 () -> {
                     iconLabel.setIcon(new ImageIcon(icon.getImage().getScaledInstance(textLabel.getFont().getSize(), textLabel.getFont().getSize(), Image.SCALE_SMOOTH)));
                 }
         };
         IconControl.addInDynamicConverter(
-                dynamicConverterTask
+                taskRunnable
         );
         this.add(iconLabel, BorderLayout.WEST);
 
@@ -54,7 +54,7 @@ public class StatusTipPanel extends JPanel {
     }
 
     public void clear(){
-        IconControl.removeInDynamicConverter(dynamicConverterTask);
+        IconControl.removeInDynamicConverter(taskRunnable);
     }
 
     public interface Creator extends com.wmp.speed_bump.common.background.tools.Creator<StatusTipPanel> {

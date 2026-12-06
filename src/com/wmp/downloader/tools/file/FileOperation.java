@@ -1,6 +1,7 @@
 package com.wmp.downloader.tools.file;
 
 import com.wmp.speed_bump.common.background.tools.StringFormat;
+import com.wmp.speed_bump.common.background.tools.platform.GetPlatformName;
 import com.wmp.speed_bump.common.ui.ToastMessage;
 import com.wmp.speed_bump.common.background.tools.SBLogger;
 
@@ -115,5 +116,17 @@ public class FileOperation {
                 throw exc;
             }
         });
+    }
+
+    public static void openFile(File filePath) throws IOException {
+        ProcessBuilder pb = null;
+        if (GetPlatformName.isWindows()) {
+            pb = new ProcessBuilder("cmd", "/c", "start", "\"\"", filePath.getAbsolutePath());
+        } else if (GetPlatformName.isMac()) {
+            pb = new ProcessBuilder("open", filePath.getAbsolutePath());
+        } else if (GetPlatformName.isLinux()) {
+            pb = new ProcessBuilder("xdg-open", filePath.getAbsolutePath());
+        }
+        pb.start();
     }
 }

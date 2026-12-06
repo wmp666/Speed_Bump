@@ -1,6 +1,9 @@
 package com.wmp.downloader.newArchitecture.ui.mainFrame.mainPanels;
 
 import com.wmp.downloader.newArchitecture.abstractTask.AbstractTask;
+import com.wmp.speed_bump.common.background.tools.StringFormat;
+import com.wmp.speed_bump.common.background.tools.TaskControl;
+import com.wmp.speed_bump.common.ui.ToastMessage;
 import com.wmp.speed_bump.platform.ui.swing.tools.ThemeChanger;
 import com.wmp.speed_bump.platform.ui.swing.tools.UITools;
 import com.wmp.downloader.ui.Downloader;
@@ -37,9 +40,33 @@ public class TaskPanel {
     public JPanel TasksPanel;
 
     private final Downloader downloader;
+    private static TaskPanel taskPanelClass;
+
+    static{
+        //在创建时，初始化任务管理相关内容
+        TaskControl.addListenerFunction(new TaskControl.TaskListener() {
+            @Override
+            public void whenFinally(AbstractTask task) {
+                ToastMessage.show(taskPanelClass,
+                        String.format(StringFormat.translate("task", "task.download_task.success.confirm"), task.getFileName()),
+                        ToastMessage.SUCCESS);
+            }
+
+            @Override
+            public boolean whenRemove(AbstractTask task) {
+                if (task.isCanExit()) {
+                    taskPanelClass.removeTask(task);
+                    return true;
+                } else return false;
+            }
+        });
+        TaskControl.startListener();
+    }
 
     public TaskPanel(Downloader downloader) {
         this.downloader = downloader;
+        this.taskPanelClass = this;
+
     }
 
     /**
@@ -84,16 +111,21 @@ public class TaskPanel {
                 downloader.createDownloadTask(null));
 
         allStartButton.addActionListener(e -> {
-            for (var task : downloader.taskList) {
+            for (var task : TaskControl.taskList) {
                 if (!task.isFinally()) task.start();
             }
         });
 
         allPauseButton.addActionListener(e -> {
-            for (var task : downloader.taskList) {
+            for (var task : TaskControl.taskList) {
                 if (!task.isFinally()) task.stop();
             }
         });
+
+        //添加已有的任务到面板
+        for (var task : TaskControl.taskList) {
+            addTask(task);
+        }
     }
 
     /**

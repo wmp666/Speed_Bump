@@ -2,7 +2,7 @@ package com.wmp.speed_bump.platform.ui.swing;
 
 
 import com.wmp.downloader.newArchitecture.ParserTaskInfo;
-import com.wmp.downloader.tools.WebSetter;
+import com.wmp.speed_bump.platform.background.pc.tools.web.WebSetter;
 import com.wmp.speed_bump.platform.background.pc.tools.devtools.StartupTrace;
 import com.wmp.downloader.tools.file.DataControl;
 import com.wmp.speed_bump.platform.ui.swing.tools.ThemeChanger;

@@ -1,7 +1,7 @@
 package com.wmp.speed_bump.platform.ui.swing.window;
 
 import com.wmp.downloader.tools.file.DataControl;
-import com.wmp.speed_bump.common.background.tools.DynamicConverterTask;
+import com.wmp.speed_bump.common.background.tools.TaskRunnable;
 import com.wmp.speed_bump.common.background.tools.resource.control.IconControl;
 import com.wmp.speed_bump.platform.ui.swing.tools.ThemeChanger;
 import com.wmp.speed_bump.platform.ui.swing.tools.fluent.FluentColors;
@@ -135,8 +135,8 @@ public class WelcomePage extends JDialog
     private boolean rebuilding;
 
     /** 注册给全局列表的动态任务，窗口销毁时要摘掉，避免任务列表越积越多 */
-    private DynamicConverterTask[] iconTasks;
-    private DynamicConverterTask[] themeTasks;
+    private TaskRunnable[] iconTasks;
+    private TaskRunnable[] themeTasks;
 
     public WelcomePage() {
         //先留快照：后面所有即时预览都是直接写 DataControl / 系统设置的，跳过时要靠它还原
