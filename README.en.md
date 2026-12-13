@@ -65,7 +65,7 @@ Full terms: [Acknowledgements & Disclaimer · Privacy](helpDocs/鸣谢与声明.
 | Plugin API version | `1.1.2` |
 | Runtime | `JDK 21+` |
 | Plugin repository | [wmp666/Speed_Bump_Plugin](https://github.com/wmp666/Speed_Bump_Plugin) |
-| License | [Apache License 2.0](LICENSE) |
+| License | [CC BY-NC 4.0](LICENSE) |
 
 <!-- QUICK START -->
 ## Quick start
@@ -79,9 +79,8 @@ Building from source: see [Build & packaging][build-doc] (Chinese).
 <!-- LICENSE -->
 ## License
 
-Distributed under the [Apache License 2.0](LICENSE).
-
-**This software and its related extensions** (the main program plus any third-party component loaded as a plugin) are intended for **personal learning, technical research and academic exchange** only. See the full disclaimer in [helpDocs](helpDocs/鸣谢与声明.md#声明) (Chinese).
+This project is licensed under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
+https://creativecommons.org/licenses/by-nc/4.0/
 
 <!-- MARKDOWN LINKS & IMAGES -->
 [docs-url]: helpDocs/README.md
