@@ -82,6 +82,8 @@ Building from source: see [Build & packaging][build-doc] (Chinese).
 This project is licensed under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
 https://creativecommons.org/licenses/by-nc/4.0/
 
+**This software and its related extensions** (the main program plus any third-party component loaded as a plugin) are intended for **personal learning, technical research and academic exchange** only. See the full disclaimer in [helpDocs](helpDocs/鸣谢与声明.md#声明) (Chinese).
+
 <!-- MARKDOWN LINKS & IMAGES -->
 [docs-url]: helpDocs/README.md
 [build-doc]: helpDocs/构建与打包.md
