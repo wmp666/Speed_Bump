@@ -135,7 +135,8 @@
 <!-- LICENSE -->
 ## 许可证
 
-基于 [Apache License 2.0](LICENSE) 分发。
+This project is licensed under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
+https://creativecommons.org/licenses/by-nc/4.0/
 
 **本软件及其相关拓展**（主程序与一切以拓展 / 插件形式加载的第三方组件）仅用于**个人学习、技术研究与学术交流**，请勿用于任何商业或侵权用途。完整免责声明见 [鸣谢与声明](helpDocs/鸣谢与声明.md#声明)。
 
