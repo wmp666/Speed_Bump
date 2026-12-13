@@ -12,7 +12,6 @@
 **Multi-threaded downloader · Can expand to more other functions**
 
 [![Release][release-shield]][release-url]
-[![License][license-shield]][license-url]
 [![Stars][stars-shield]][stars-url]
 [![Issues][issues-shield]][issues-url]
 [![Downloads][downloads-shield]][release-url]
