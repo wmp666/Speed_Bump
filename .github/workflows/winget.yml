@@ -19,7 +19,7 @@ concurrency:
 
 env:
   WINGET_ID: WMP.SpeedBump
-  INSTALLER_ARCH: x86
+  INSTALLER_ARCH: x64
   ASSET_PATTERN: "Speed_Bump_Setup_*.exe"
 
 jobs:
