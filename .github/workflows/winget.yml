@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "要提交到 winget 的版本号（例如 0.4.6.0）"
+        description: "要提交到 winget 的版本号（例如 0.5.8）"
         required: true
         type: string
 
@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: winget-${{ github.ref }}
+  group: winget-${{ github.event.release.tag_name || github.event.inputs.version || github.ref }}
   cancel-in-progress: false
 
 env:
@@ -35,21 +35,44 @@ jobs:
           TAG: ${{ github.event.release.tag_name }}
           INPUT_VERSION: ${{ github.event.inputs.version }}
         run: |
+          $ErrorActionPreference = 'Continue'
+          if (Get-Variable PSNativeCommandUseErrorActionPreference -ErrorAction SilentlyContinue) {
+            $PSNativeCommandUseErrorActionPreference = $false
+          }
+
           $version = if ($env:EVENT_NAME -eq 'release') { $env:TAG } else { $env:INPUT_VERSION }
-          $version = $version.Trim().TrimStart('v')
           if (-not $version) { throw '无法确定版本号。' }
+          $version = $version.Trim().TrimStart('v')
+          if (-not $version) { throw '版本号为空。' }
           "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
 
           $url = $null
           foreach ($tag in @($version, "v$version")) {
-            $raw = gh api "repos/$env:GITHUB_REPOSITORY/releases/tags/$tag" 2>$null
-            if ($LASTEXITCODE -ne 0 -or -not $raw) { continue }
-            $asset = ($raw | ConvertFrom-Json).assets |
+            Write-Host "尝试查询 release tag: $tag"
+            $raw = gh api "repos/$env:GITHUB_REPOSITORY/releases/tags/$tag" 2>&1
+            if ($LASTEXITCODE -ne 0 -or -not $raw) {
+              Write-Host "未找到 tag $tag，继续尝试。"
+              continue
+            }
+
+            $assets = ($raw | Out-String | ConvertFrom-Json).assets
+            $asset = $assets |
               Where-Object { $_.name -like $env:ASSET_PATTERN } |
               Select-Object -First 1
-            if ($asset) { $url = $asset.browser_download_url; break }
+
+            if ($asset) {
+              $url = $asset.browser_download_url
+              Write-Host "匹配到资产: $($asset.name)"
+              break
+            }
+
+            Write-Host "tag $tag 下未匹配到 '$env:ASSET_PATTERN'；现有资产："
+            $assets | ForEach-Object { Write-Host " - $($_.name)" }
           }
-          if (-not $url) { throw "在版本 $version 的 Release 里找不到匹配 '$env:ASSET_PATTERN' 的安装包。" }
+
+          if (-not $url) {
+            throw "在版本 $version 的 Release 里找不到匹配 '$env:ASSET_PATTERN' 的安装包。"
+          }
 
           Write-Host "version = $version"
           Write-Host "url     = $url"
@@ -58,7 +81,56 @@ jobs:
       - name: Download wingetcreate
         shell: pwsh
         run: |
-          Invoke-WebRequest -Uri 'https://github.com/microsoft/winget-create/releases/latest/download/wingetcreate.exe' -OutFile 'wingetcreate.exe'
+          $ErrorActionPreference = 'Stop'
+          Invoke-WebRequest `
+            -Uri 'https://github.com/microsoft/winget-create/releases/latest/download/wingetcreate.exe' `
+            -OutFile 'wingetcreate.exe'
+          .\wingetcreate.exe --version
+
+      - name: Validate WINGET_TOKEN and fork
+        shell: pwsh
+        env:
+          WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $env:WINGET_TOKEN) { throw '缺少 secrets.WINGET_TOKEN。' }
+
+          $headers = @{
+            Authorization = "Bearer $env:WINGET_TOKEN"
+            Accept        = 'application/vnd.github+json'
+          }
+
+          try {
+            $user = Invoke-RestMethod -Uri 'https://api.github.com/user' -Headers $headers
+          } catch {
+            throw "WINGET_TOKEN 无效或无权限访问 GitHub API：$($_.Exception.Message)"
+          }
+
+          Write-Host "WINGET_TOKEN 对应账号: $($user.login)"
+          $owner = $user.login
+
+          try {
+            $fork = Invoke-RestMethod -Uri "https://api.github.com/repos/$owner/winget-pkgs" -Headers $headers
+            if (-not $fork.fork) {
+              throw "$owner/winget-pkgs 存在但不是 microsoft/winget-pkgs 的 fork。"
+            }
+            Write-Host "Fork 正常: $($fork.full_name)"
+          } catch {
+            throw "未找到 $owner/winget-pkgs 的 fork。请先 fork microsoft/winget-pkgs。详情：$($_.Exception.Message)"
+          }
+
+          try {
+            $syncBody = @{ branch = 'master' } | ConvertTo-Json
+            $sync = Invoke-RestMethod `
+              -Method Post `
+              -Uri "https://api.github.com/repos/$owner/winget-pkgs/merge-upstream" `
+              -Headers $headers `
+              -ContentType 'application/json' `
+              -Body $syncBody
+            Write-Host "Fork 同步结果: $($sync.message)"
+          } catch {
+            Write-Warning "Fork 同步失败（可忽略，wingetcreate 会自行处理）：$($_.Exception.Message)"
+          }
 
       - name: Submit update to microsoft/winget-pkgs
         shell: pwsh
@@ -67,10 +139,28 @@ jobs:
           VERSION: ${{ steps.info.outputs.version }}
           URL: ${{ steps.info.outputs.url }}
         run: |
-          if (-not $env:WINGET_TOKEN) { throw '缺少 secrets.WINGET_TOKEN。' }
-          .\wingetcreate.exe update $env:WINGET_ID `
+          $ErrorActionPreference = 'Continue'
+          if (Get-Variable PSNativeCommandUseErrorActionPreference -ErrorAction SilentlyContinue) {
+            $PSNativeCommandUseErrorActionPreference = $false
+          }
+
+          $log = Join-Path $env:RUNNER_TEMP 'wingetcreate.log'
+
+          Write-Host "执行: wingetcreate update $env:WINGET_ID --urls `"$env:URL|$env:INSTALLER_ARCH`" --version $env:VERSION --submit"
+
+          $output = & .\wingetcreate.exe update $env:WINGET_ID `
             --urls "$env:URL|$env:INSTALLER_ARCH" `
             --version $env:VERSION `
             --token $env:WINGET_TOKEN `
-            --submit
-          if ($LASTEXITCODE -ne 0) { throw "wingetcreate 退出码 $LASTEXITCODE" }
+            --submit 2>&1
+
+          $code = $LASTEXITCODE
+          $output | Tee-Object -FilePath $log
+
+          if ($code -ne 0) {
+            Write-Host ""
+            Write-Host "===== wingetcreate 完整日志 ====="
+            Get-Content $log | ForEach-Object { Write-Host $_ }
+            Write-Host "================================"
+            throw "wingetcreate 失败，退出码 $code。请查看上方日志定位具体原因。"
+          }
