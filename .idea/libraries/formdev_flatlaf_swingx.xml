@@ -1,17 +1,17 @@
 <component name="libraryTable">
   <library name="formdev.flatlaf.swingx" type="repository">
-    <properties maven-id="com.formdev:flatlaf-swingx:3.7.2" />
+    <properties maven-id="com.formdev:flatlaf-swingx:3.8" />
     <CLASSES>
-      <root url="jar://$MAVEN_REPOSITORY$/com/formdev/flatlaf-swingx/3.7.2/flatlaf-swingx-3.7.2.jar!/" />
-      <root url="jar://$MAVEN_REPOSITORY$/com/formdev/flatlaf/3.7.2/flatlaf-3.7.2.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/com/formdev/flatlaf-swingx/3.8/flatlaf-swingx-3.8.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/com/formdev/flatlaf/3.8/flatlaf-3.8.jar!/" />
     </CLASSES>
     <JAVADOC>
-      <root url="jar://$MAVEN_REPOSITORY$/com/formdev/flatlaf-swingx/3.7.2/flatlaf-swingx-3.7.2-javadoc.jar!/" />
-      <root url="jar://$MAVEN_REPOSITORY$/com/formdev/flatlaf/3.7.2/flatlaf-3.7.2-javadoc.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/com/formdev/flatlaf-swingx/3.8/flatlaf-swingx-3.8-javadoc.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/com/formdev/flatlaf/3.8/flatlaf-3.8-javadoc.jar!/" />
     </JAVADOC>
     <SOURCES>
-      <root url="jar://$MAVEN_REPOSITORY$/com/formdev/flatlaf-swingx/3.7.2/flatlaf-swingx-3.7.2-sources.jar!/" />
-      <root url="jar://$MAVEN_REPOSITORY$/com/formdev/flatlaf/3.7.2/flatlaf-3.7.2-sources.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/com/formdev/flatlaf-swingx/3.8/flatlaf-swingx-3.8-sources.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/com/formdev/flatlaf/3.8/flatlaf-3.8-sources.jar!/" />
     </SOURCES>
   </library>
 </component>
