@@ -21,6 +21,8 @@ env:
   WINGET_ID: WMP.SpeedBump
   INSTALLER_ARCH: x64
   ASSET_PATTERN: "Speed_Bump_Setup_*.exe"
+  # 固定的 wingetcreate 回退版本（已知可用）；需要时可手动更新
+  WINGETCREATE_FALLBACK_VERSION: "1.28.1.0"
 
 jobs:
   submit:
@@ -80,12 +82,94 @@ jobs:
 
       - name: Download wingetcreate
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WINGETCREATE_FALLBACK_VERSION: ${{ env.WINGETCREATE_FALLBACK_VERSION }}
         run: |
           $ErrorActionPreference = 'Stop'
-          Invoke-WebRequest `
-            -Uri 'https://github.com/microsoft/winget-create/releases/latest/download/wingetcreate.exe' `
-            -OutFile 'wingetcreate.exe'
-          .\wingetcreate.exe --version
+          $ProgressPreference = 'SilentlyContinue'
+          if (Get-Variable PSNativeCommandUseErrorActionPreference -ErrorAction SilentlyContinue) {
+            $PSNativeCommandUseErrorActionPreference = $false
+          }
+
+          $outFile = 'wingetcreate.exe'
+
+          # 1) 优先通过 GitHub API 获取最新 release 的实际资产 URL
+          $apiUrl = $null
+          $apiTag = $null
+          try {
+            $raw = gh api 'repos/microsoft/winget-create/releases/latest' 2>&1
+            if ($LASTEXITCODE -eq 0 -and $raw) {
+              $release = $raw | Out-String | ConvertFrom-Json
+              $apiTag = $release.tag_name
+              $asset = $release.assets |
+                Where-Object { $_.name -ieq 'wingetcreate.exe' } |
+                Select-Object -First 1
+              if ($asset) {
+                $apiUrl = $asset.browser_download_url
+                Write-Host "通过 API 获取到最新版本: $apiTag"
+                Write-Host "资产 URL: $apiUrl"
+              } else {
+                Write-Warning "最新 release ($apiTag) 中未找到 wingetcreate.exe 资产。"
+              }
+            } else {
+              Write-Warning "gh api 调用失败（退出码 $LASTEXITCODE）。"
+            }
+          } catch {
+            Write-Warning "通过 API 获取最新 release 失败：$($_.Exception.Message)"
+          }
+
+          # 2) 组装候选下载地址（按优先级）
+          $candidates = @()
+          if ($apiUrl) { $candidates += $apiUrl }
+          if ($apiTag) {
+            $candidates += "https://github.com/microsoft/winget-create/releases/download/$apiTag/wingetcreate.exe"
+          }
+          $candidates += "https://github.com/microsoft/winget-create/releases/download/v$env:WINGETCREATE_FALLBACK_VERSION/wingetcreate.exe"
+          $candidates += "https://github.com/microsoft/winget-create/releases/latest/download/wingetcreate.exe"
+
+          # 3) 去重后依次尝试，每个地址重试 3 次
+          $seen = @{}
+          $downloaded = $false
+          foreach ($u in $candidates) {
+            if (-not $u) { continue }
+            if ($seen.ContainsKey($u)) { continue }
+            $seen[$u] = $true
+
+            for ($i = 1; $i -le 3; $i++) {
+              try {
+                Write-Host "下载 wingetcreate：$u（第 $i 次尝试）"
+                if (Test-Path $outFile) { Remove-Item $outFile -Force -ErrorAction SilentlyContinue }
+                Invoke-WebRequest -Uri $u -OutFile $outFile -UseBasicParsing -TimeoutSec 120
+                $size = (Get-Item $outFile).Length
+                if ($size -gt 1024) {
+                  Write-Host "下载成功，大小: $size 字节"
+                  $downloaded = $true
+                  break
+                } else {
+                  Write-Warning "文件过小（$size 字节），可能不是有效可执行文件，重试。"
+                }
+              } catch {
+                Write-Warning "下载失败（第 $i 次）：$($_.Exception.Message)"
+                Start-Sleep -Seconds 5
+              }
+            }
+
+            if ($downloaded) { break }
+            Write-Warning "该地址全部重试失败，切换到下一个候选地址。"
+          }
+
+          if (-not $downloaded) {
+            throw "无法下载 wingetcreate.exe（所有候选地址均失败）。"
+          }
+
+          # 4) 验证可执行
+          $verify = & .\wingetcreate.exe --version 2>&1
+          $verifyCode = $LASTEXITCODE
+          Write-Host "wingetcreate --version 输出：$verify"
+          if ($verifyCode -ne 0) {
+            Write-Warning "wingetcreate --version 返回非零退出码 $verifyCode（继续执行，后续步骤会暴露真正问题）。"
+          }
 
       - name: Validate WINGET_TOKEN and fork
         shell: pwsh
