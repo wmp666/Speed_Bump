@@ -163,13 +163,13 @@ jobs:
             throw "无法下载 wingetcreate.exe（所有候选地址均失败）。"
           }
 
-          # 4) 验证可执行
-          $verify = & .\wingetcreate.exe --version 2>&1
-          $verifyCode = $LASTEXITCODE
-          Write-Host "wingetcreate --version 输出：$verify"
-          if ($verifyCode -ne 0) {
-            Write-Warning "wingetcreate --version 返回非零退出码 $verifyCode（继续执行，后续步骤会暴露真正问题）。"
-          }
+          # 4) 验证可执行 (不验证了)
+          # $verify = & .\wingetcreate.exe --version 2>&1
+          # $verifyCode = $LASTEXITCODE
+          # Write-Host "wingetcreate --version 输出：$verify"
+          # if ($verifyCode -ne 0) {
+          #   Write-Warning "wingetcreate --version 返回非零退出码 $verifyCode（继续执行，后续步骤会暴露真正问题）。"
+          # }
 
       - name: Validate WINGET_TOKEN and fork
         shell: pwsh
